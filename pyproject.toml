@@ -1,10 +1,58 @@
+[project]
+name = "vertrouwelijke-data-proxy"
+version = "0.1.0"
+description = "Proxy service for confidential bulk data"
+requires-python = ">=3.12"
+dependencies = [
+    "Django==5.2.19",
+    "django-environ==0.14.0",
+    "django-cors-headers==4.9.0",
+    "django-healthchecks==1.6.0",
+    "datapunt-authorization-django==3.1.0",
+    "djangorestframework==3.18.3",
+    "python-json-logger==4.2.0",
+    "requests==2.34.2",
+    "more-ds==0.0.6",
+    "whitenoise==6.12.0",
+    "azure-identity==1.27.0",
+    "azure-storage-blob==12.31.1",
+    "azure-monitor-opentelemetry==1.8.12",
+    "opentelemetry-api==1.45.2",
+    "uwsgitop==0.12",
+    "uwsgi-readiness-check==0.2.0",
+    "uwsgi",
+    "setuptools",
+]
+
+[dependency-groups]
+dev = [
+    "django-coverage-plugin==3.2.2",
+    "django-debug-toolbar==8.0.0",
+    "django-extensions==4.1",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-django==4.14.0",
+    "pytest-sugar==1.1.1",
+    "ruff==0.17.2",
+    "termcolor==3.3.0",
+    "ty>=0.0.69",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "src"
+
 # ==== pytest ====
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
 minversion = "6.0"
 django_find_project = false
 pythonpath = "src/"
-testpaths = ["tests"]
+testpaths = ["src/tests"]
 addopts = [
     "--nomigrations",
     "--reuse-db",
@@ -20,20 +68,15 @@ filterwarnings = [
 # ==== Coverage ====
 [tool.coverage.run]
 branch = true
-source = ["gisserver"]
+source = ["vertrouwelijke_data_proxy"]
 omit = ["*/migrations/*.py", "*/test*.py", "*/tests/*"]
 plugins = ["django_coverage_plugin"]
 
 
-# ==== black ====
-[tool.black]
-line-length = 99
-target-version = ['py38']
-
 # ==== ruff ====
 [tool.ruff]
 line-length = 99
-target-version = "py38"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = [
@@ -89,8 +132,7 @@ extend-function-names = ["gettext_lazy", "ngettext_lazy", "pgettext", "pgettext_
 "django.utils.timezone.make_aware".msg = "There is no need for make_aware(), pass tzinfo directly."
 
 [tool.ruff.lint.isort]
-known-first-party = ["dso_api", "rest_framework_dso", "tests"]
-known-third-party = ["gisserver", "schematools"]
+known-first-party = ["vertrouwelijke_data_proxy", "tests"]
 #required-imports = ["from __future__ import annotations"]
 
 [tool.ruff.lint.mccabe]
@@ -101,3 +143,9 @@ max-complexity = 10
 "docs/_ext/djangodummy/settings.py" = ["S105"]  # allow hardcoded SECRET_KEY
 "src/tests/settings.py" = ["F405"]  # allow unknown variables via import from *
 "src/tests/**/*.py" = ["DJ008", "S101", "S105", "S106", "S314", "S320", "S608"]  # allow asserts, hardcoded passwords, lxml parsing, SQL injection
+
+[tool.ty.rules]
+all = "warn"
+
+[tool.ty.terminal]
+error-on-warning = false

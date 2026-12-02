@@ -9,6 +9,7 @@ and this scope level is hardcoded.
 Requirements:
 
 * Python >= 3.12
+* [uv](https://docs.astral.sh/uv/)
 * Recommended: Docker/Docker Compose (or pyenv for local installs)
 
 ### Using Docker Compose
@@ -22,18 +23,9 @@ Navigate to `localhost:8098`.
 
 ### Using Local Python
 
-Create a virtualenv:
-
+Install the project and its development dependencies:
 ```shell
-python3 -m venv venv
-source venv/bin/activate
-```
-
-Install all packages in it:
-```shell
-pip install -U wheel pip
-cd src/
-make install  # installs src/requirements_dev.txt
+make install
 ```
 
 Set the required environment variables and start the Django application:
@@ -76,17 +68,18 @@ Hardening deployment:
 
 ## Developer Notes
 
-Run `make` in the `src` folder to have a help-overview of all common developer tasks.
+Run `make` in the repository root for an overview of all common developer tasks.
 
 ## Package Management
 
-The packages are managed with *pip-compile*.
+The packages are managed with uv and locked in `uv.lock`.
 
-To add a package, update the `requirements.in` file and run `make requirements`.
-This will update the "lockfile" aka `requirements.txt` that's used for pip installs.
+To add a runtime package, update `project.dependencies` in `pyproject.toml`.
+To add a development or test package, update the `dev` dependency group.
+Run `uv lock` (or `make lock`) to update `uv.lock`.
 
-To upgrade all packages, run `make upgrade`, followed by `make install` and `make test`.
-Or at once if you feel lucky: `make upgrade install test`.
+To upgrade locked packages, run `make upgrade`, followed by
+`make sync test`.
 
 ## Environment Settings
 
