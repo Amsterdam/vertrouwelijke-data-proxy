@@ -1,9 +1,8 @@
 services:
   web:
     build:
-      context: src/
-      args:
-        PIP_REQUIREMENTS: requirements_dev.txt
+      context: .
+      dockerfile: Dockerfile
     ports:
       - "8098:8000"
     environment:
@@ -12,11 +11,15 @@ services:
       CORS_ALLOW_ALL_ORIGINS: "${CORS_ALLOW_ALL_ORIGINS:-true}"
       DJANGO_LOG_LEVEL: "${DJANGO_LOG_LEVEL:-INFO}"
       LOG_LEVEL: "${LOG_LEVEL:-INFO}"
-      OAUTH_JWKS_URL: "${OAUTH_JWKS_URL}"
+      #OAUTH_JWKS_URL: "${OAUTH_JWKS_URL}"
+      PUB_JWKS: "${PUB_JWKS}"
+      OAUTH_ENTRA_URL: "${OAUTH_ENTRA_URL}"
+      OAUTH_ENTRA_CLAIMS: "${OAUTH_ENTRA_CLAIMS}"
       AZURE_STORAGE_CONTAINER_ENDPOINT: "${AZURE_STORAGE_CONTAINER_ENDPOINT}"
       DSO_API_BASE_URL: "${DSO_API_BASE_URL:-https://api.data.amsterdam.nl}"
       CLOUD_ENV: "${CLOUD_ENV:-local}"
       DJANGO_DEBUG: 1
+
     volumes:
-      - ./src:/app
-    command: uwsgi --py-auto-reload=1 --enable-threads --lazy-apps --buffer-size=65535
+      - ./src:/app/src
+    command: uv run uwsgi --py-auto-reload=1 --enable-threads --lazy-apps --buffer-size=65535
