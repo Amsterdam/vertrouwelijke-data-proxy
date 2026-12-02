@@ -7,6 +7,7 @@ import pytest
 from azure.storage.blob import BlobClient
 from django.core.handlers.wsgi import WSGIRequest
 from rest_framework.test import APIClient, APIRequestFactory
+
 from vertrouwelijke_data_proxy.files.clients import ConfidentialDataClient
 
 HERE = Path(__file__).parent

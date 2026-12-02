@@ -9,7 +9,6 @@ from vertrouwelijke_data_proxy.files.clients import ConfidentialDataClient
 
 
 class ProxyConfidentialDataView(RetrieveAPIView):
-
     needed_scopes: set = None
     client: ConfidentialDataClient
 
