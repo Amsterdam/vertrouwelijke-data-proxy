@@ -1,4 +1,5 @@
 from django.urls import reverse
+
 from vertrouwelijke_data_proxy.files.views import ProxyConfidentialDataView
 
 
