@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "8098:8000"
+      - "8080:8000"
     environment:
       UWSGI_STATIC_MAP: "/vertrouwelijke_data_proxy/static=/static"
       SECRET_KEY: insecure

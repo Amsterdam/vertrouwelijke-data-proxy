@@ -19,7 +19,7 @@ Run docker compose:
 docker compose up
 ```
 
-Navigate to `localhost:8098`.
+Navigate to `localhost:8080`.
 
 ### Using Local Python
 
