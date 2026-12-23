@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13-python3.14-trixie-slim AS builder
+FROM ghcr.io/astral-sh/uv:0.14-python3.14-trixie-slim AS builder
 
 ENV UV_COMPILE_BYTECODE=1
 ENV UV_LINK_MODE=copy
@@ -19,7 +19,7 @@ ENV CC=/usr/bin/gcc \
 
 RUN uv sync --frozen --all-groups
 
-FROM ghcr.io/astral-sh/uv:0.13-python3.14-trixie-slim
+FROM ghcr.io/astral-sh/uv:0.14-python3.14-trixie-slim
 
 RUN useradd -U -r vertrouwelijkedataproxy
 RUN apt-get update && apt-get install --no-install-recommends -y \
